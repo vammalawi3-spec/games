@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCore Study — Experiment Games Lab</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+
+<!-- Background layers (same as main site) -->
+<div class="ec-mesh"></div>
+<div id="stars"></div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar navbar-expand-lg sticky-top page-layer">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="img/logo.png" alt="EduCore Study Logo" class="brand-logo me-2">
+      Edu<span class="cyan">Core</span> <span class="ms-1">Study</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Games Lab</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a href="#" class="btn-nav-dl nav-link px-3 py-2 rounded-3">
+            <i class="bi bi-android2 me-1"></i> Download Free
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="games-hero page-layer">
+  <div class="container text-center">
+
+    <div class="lab-badge reveal-fast">
+      <span class="lab-dot"></span>
+      MANEB Experiment Games Lab
+    </div>
+
+    <h1 class="games-title reveal-fast">
+      Learn by<br>
+      <span class="title-gradient">Playing.</span>
+    </h1>
+
+    <p class="games-sub reveal-fast">
+      Interactive science experiments, maths puzzles, and subject challenges — 
+      all built around the MANEB curriculum. Play your way to exam-ready.
+    </p>
+
+    <!-- Coming Soon Banner -->
+    <div class="cs-banner reveal-fast">
+      <div class="cs-glow-ring"></div>
+      <div class="cs-inner">
+        <div class="cs-icon">🚀</div>
+        <div>
+          <div class="cs-title">Coming Soon</div>
+          <div class="cs-sub">Games are in active development. Be the first to play when we launch.</div>
+        </div>
+        <button class="cs-notify-btn" onclick="showNotifyModal()">
+          <i class="bi bi-bell-fill me-2"></i>Notify Me
+        </button>
+      </div>
+    </div>
+
+    <!-- Lease Notice -->
+    <div class="lease-notice reveal-fast">
+      <i class="bi bi-info-circle-fill me-2" style="color:var(--ec-cyan)"></i>
+      <span>
+        <strong>How games are released:</strong> Each game is tied to a specific experiment or topic.
+        When a game is <em>leased</em> (licensed and ready), it will automatically appear attached 
+        to its matching experiment card below — with a live <span class="lease-pill">Play Now</span> button.
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ SUBJECT TABS ══════════ -->
+<section class="page-layer pb-0">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <span class="section-chip">Browse by Subject</span>
+      <h2 class="section-title display-5">All MANEB Subjects</h2>
+      <p class="text-muted">Games will be attached to experiments below once leased &amp; released.</p>
+    </div>
+
+    <!-- Subject Filter Tabs -->
+    <div class="subject-tabs reveal" id="subjectTabs">
+      <button class="stab active" data-filter="all">All</button>
+      <button class="stab" data-filter="biology">🔬 Biology</button>
+      <button class="stab" data-filter="chemistry">⚗️ Chemistry</button>
+      <button class="stab" data-filter="physics">⚡ Physics</button>
+      <button class="stab" data-filter="mathematics">📐 Mathematics</button>
+      <button class="stab" data-filter="geography">🌍 Geography</button>
+      <button class="stab" data-filter="history">🏛️ History</button>
+      <button class="stab" data-filter="computer">💻 Computer</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GAME CARDS GRID ══════════ -->
+<section class="page-layer pt-4">
+  <div class="container" id="gamesGrid">
+    <div class="row g-4">
+
+      <!-- BIOLOGY -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="biology">
+        <div class="game-card">
+          <div class="gc-subject-tag bio">Biology</div>
+          <div class="gc-icon-wrap bio-bg">🔬</div>
+          <h5 class="gc-title">Cell Division Simulator</h5>
+          <p class="gc-desc">Watch mitosis and meiosis unfold step-by-step. Identify each phase and drag chromosomes to the right poles.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3</span>
+            <span class="gc-tag">Chapter 6</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Cell Cycle Observation</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="biology">
+        <div class="game-card">
+          <div class="gc-subject-tag bio">Biology</div>
+          <div class="gc-icon-wrap bio-bg">🧬</div>
+          <h5 class="gc-title">DNA Double Helix Builder</h5>
+          <p class="gc-desc">Match complementary base pairs and assemble a strand of DNA. Race against time to complete the sequence correctly.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 4</span>
+            <span class="gc-tag">Genetics</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: DNA Extraction Lab</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="biology">
+        <div class="game-card">
+          <div class="gc-subject-tag bio">Biology</div>
+          <div class="gc-icon-wrap bio-bg">🌿</div>
+          <h5 class="gc-title">Photosynthesis Factory</h5>
+          <p class="gc-desc">Control light intensity, CO₂, and water to maximise a plant's glucose output. Learn the light-dependent and independent reactions.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 2</span>
+            <span class="gc-tag">Plants</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Elodea Bubble Count</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHEMISTRY -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="chemistry">
+        <div class="game-card">
+          <div class="gc-subject-tag chem">Chemistry</div>
+          <div class="gc-icon-wrap chem-bg">⚗️</div>
+          <h5 class="gc-title">Periodic Table Quest</h5>
+          <p class="gc-desc">Drag elements to their correct group and period. Unlock bonus rounds as you master atomic numbers and electron configurations.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3</span>
+            <span class="gc-tag">Atomic Structure</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Flame Tests</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="chemistry">
+        <div class="game-card">
+          <div class="gc-subject-tag chem">Chemistry</div>
+          <div class="gc-icon-wrap chem-bg">🧪</div>
+          <h5 class="gc-title">Titration Challenge</h5>
+          <p class="gc-desc">Add the right amount of acid or base drop by drop to hit the exact equivalence point. Beat your personal best precision score.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 4</span>
+            <span class="gc-tag">Acid-Base</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Acid-Base Titration</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="chemistry">
+        <div class="game-card">
+          <div class="gc-subject-tag chem">Chemistry</div>
+          <div class="gc-icon-wrap chem-bg">🔥</div>
+          <h5 class="gc-title">Organic Bonds Puzzle</h5>
+          <p class="gc-desc">Connect carbon atoms to form alkanes, alkenes and alkynes. Identify functional groups and name each compound before time runs out.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 4</span>
+            <span class="gc-tag">Organic Chem</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Molecular Model Building</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHYSICS -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="physics">
+        <div class="game-card">
+          <div class="gc-subject-tag phys">Physics</div>
+          <div class="gc-icon-wrap phys-bg">⚡</div>
+          <h5 class="gc-title">Circuit Builder</h5>
+          <p class="gc-desc">Wire up series and parallel circuits, place resistors and bulbs, and measure voltage with your virtual multimeter. No risk of shock!</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3</span>
+            <span class="gc-tag">Electricity</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Ohm's Law Verification</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="physics">
+        <div class="game-card">
+          <div class="gc-subject-tag phys">Physics</div>
+          <div class="gc-icon-wrap phys-bg">🚀</div>
+          <h5 class="gc-title">Projectile Motion Lab</h5>
+          <p class="gc-desc">Launch objects at different angles and velocities, then predict where they land. Compete for the farthest range and perfect parabola.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 4</span>
+            <span class="gc-tag">Mechanics</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Projectile Range Study</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="physics">
+        <div class="game-card">
+          <div class="gc-subject-tag phys">Physics</div>
+          <div class="gc-icon-wrap phys-bg">🌊</div>
+          <h5 class="gc-title">Wave Interference Arena</h5>
+          <p class="gc-desc">Adjust frequency and amplitude to create constructive or destructive interference patterns. Unlock standing wave modes as you level up.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 4</span>
+            <span class="gc-tag">Waves</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Ripple Tank</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATHEMATICS -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="mathematics">
+        <div class="game-card">
+          <div class="gc-subject-tag math">Mathematics</div>
+          <div class="gc-icon-wrap math-bg">📐</div>
+          <h5 class="gc-title">Quadratic Roots Race</h5>
+          <p class="gc-desc">Factorise quadratics and find roots before your opponent. Use the formula, complete the square, or factor — your choice, fastest wins.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3</span>
+            <span class="gc-tag">Algebra</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Graphing Parabolas</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="mathematics">
+        <div class="game-card">
+          <div class="gc-subject-tag math">Mathematics</div>
+          <div class="gc-icon-wrap math-bg">📊</div>
+          <h5 class="gc-title">Statistics Detectives</h5>
+          <p class="gc-desc">Analyse datasets, calculate mean, median, and mode, then spot the outlier hiding in the crowd. Real MANEB data sets included.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 4</span>
+            <span class="gc-tag">Statistics</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Data Collection &amp; Analysis</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="mathematics">
+        <div class="game-card">
+          <div class="gc-subject-tag math">Mathematics</div>
+          <div class="gc-icon-wrap math-bg">📏</div>
+          <h5 class="gc-title">Geometry Architect</h5>
+          <p class="gc-desc">Construct triangles, circles, and polygons with compass-and-ruler precision. Prove theorems by placing the right angles and lengths.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 2–4</span>
+            <span class="gc-tag">Geometry</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Geometric Construction</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GEOGRAPHY -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="geography">
+        <div class="game-card">
+          <div class="gc-subject-tag geo">Geography</div>
+          <div class="gc-icon-wrap geo-bg">🌍</div>
+          <h5 class="gc-title">Malawi Map Master</h5>
+          <p class="gc-desc">Pin districts, rivers, lakes, and mountains on an interactive map of Malawi. Unlock Africa and the World maps as you progress.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 1–4</span>
+            <span class="gc-tag">Maps</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Topographic Map Reading</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="geography">
+        <div class="game-card">
+          <div class="gc-subject-tag geo">Geography</div>
+          <div class="gc-icon-wrap geo-bg">🌦️</div>
+          <h5 class="gc-title">Climate Zone Explorer</h5>
+          <p class="gc-desc">Travel across biomes, classify climate data, and match rainfall graphs to their correct world region. Survive extreme weather events!</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3</span>
+            <span class="gc-tag">Climate</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Weather Station Readings</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="history">
+        <div class="game-card">
+          <div class="gc-subject-tag hist">History</div>
+          <div class="gc-icon-wrap hist-bg">🏛️</div>
+          <h5 class="gc-title">Malawi Timeline Challenge</h5>
+          <p class="gc-desc">Place key events in Malawi's history on the correct timeline position. From pre-colonial kingdoms to independence — beat the clock.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 2–4</span>
+            <span class="gc-tag">National History</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Primary Source Analysis</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="history">
+        <div class="game-card">
+          <div class="gc-subject-tag hist">History</div>
+          <div class="gc-icon-wrap hist-bg">🗺️</div>
+          <h5 class="gc-title">Colonial Africa Puzzle</h5>
+          <p class="gc-desc">Reconstruct the colonial map of Africa by dragging territories to the correct European powers. Race before "The Scramble" ends.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3</span>
+            <span class="gc-tag">African History</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Historical Map Comparison</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPUTER STUDIES -->
+      <div class="col-md-6 col-lg-4 reveal" data-subject="computer">
+        <div class="game-card">
+          <div class="gc-subject-tag comp">Computer</div>
+          <div class="gc-icon-wrap comp-bg">💻</div>
+          <h5 class="gc-title">Binary Decoder Sprint</h5>
+          <p class="gc-desc">Convert binary to decimal and back at speed. Crack hex codes, solve logic gate puzzles, and earn your digital black belt.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 3–4</span>
+            <span class="gc-tag">Number Systems</span>
+            <span class="gc-tag">MSCE</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Logic Gate Simulation</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" data-subject="computer">
+        <div class="game-card">
+          <div class="gc-subject-tag comp">Computer</div>
+          <div class="gc-icon-wrap comp-bg">🖥️</div>
+          <h5 class="gc-title">Flowchart Fixer</h5>
+          <p class="gc-desc">Broken algorithms are placed before you. Rearrange the flowchart symbols into correct order and trace through with test data to verify.</p>
+          <div class="gc-tags">
+            <span class="gc-tag">Form 2–3</span>
+            <span class="gc-tag">Algorithms</span>
+          </div>
+          <div class="gc-footer">
+            <div class="gc-exp-ref"><i class="bi bi-flask me-1"></i>Experiment: Program Design &amp; Tracing</div>
+            <div class="coming-soon-pill">
+              <span class="cs-pulse"></span>Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ══════════ LEASE INFO BAND ══════════ -->
+<section class="page-layer py-5">
+  <div class="container">
+    <div class="lease-band reveal">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <span class="section-chip">How Game Releases Work</span>
+          <h3 class="fw-800 mt-2 mb-3" style="font-family:'Sora',sans-serif;font-weight:800;">
+            Games attach to experiments when leased
+          </h3>
+          <p style="color:var(--ec-muted);font-size:.95rem;line-height:1.7;">
+            Every game in the EduCore Study Lab is built to match a real MANEB experiment from the syllabus.
+            Once a game is developed, tested, and <strong style="color:var(--ec-text)">officially leased</strong>
+            (licensed and approved for student use), it automatically appears as a 
+            <span style="background:rgba(26,111,255,.2);border:1px solid rgba(26,111,255,.4);
+              border-radius:6px;padding:1px 8px;font-size:.82rem;color:var(--ec-glow);font-weight:700">
+              ▶ Play Now
+            </span>
+            button attached directly to the experiment card it belongs to.
+          </p>
+          <p style="color:var(--ec-muted);font-size:.95rem;line-height:1.7;margin-top:12px;">
+            Cards showing <span class="coming-soon-pill d-inline-flex" style="position:relative;top:0;transform:none;font-size:.72rem;padding:3px 10px;">
+              <span class="cs-pulse"></span>Coming Soon
+            </span> are already planned — the experiment is in the syllabus and the game is being built.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="lease-steps">
+            <div class="lease-step">
+              <div class="ls-num">1</div>
+              <div>
+                <strong>Game Built</strong>
+                <p>Our team builds an interactive game tied to a specific MANEB experiment.</p>
+              </div>
+            </div>
+            <div class="lease-step">
+              <div class="ls-num">2</div>
+              <div>
+                <strong>Reviewed &amp; Approved</strong>
+                <p>The game is tested for accuracy, safety, and curriculum alignment.</p>
+              </div>
+            </div>
+            <div class="lease-step">
+              <div class="ls-num">3</div>
+              <div>
+                <strong>Leased &amp; Live</strong>
+                <p>Once licensed, the Play Now button appears on the matching experiment card automatically.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NOTIFY MODAL ══════════ -->
+<div class="modal fade" id="notifyModal" tabindex="-1" aria-labelledby="notifyModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content notify-modal-content">
+      <div class="modal-body text-center p-5">
+        <div class="notify-icon mb-3">🔔</div>
+        <h4 class="fw-800 mb-2" style="font-family:'Sora',sans-serif;font-weight:800;">Get notified when games launch</h4>
+        <p style="color:var(--ec-muted);font-size:.9rem;">We'll alert you the moment a new game goes live — inside the app and by email.</p>
+        <div class="notify-input-wrap mt-4 mb-3">
+          <input type="email" class="notify-input" placeholder="your@email.com" id="notifyEmail" />
+        </div>
+        <button class="btn-plan btn-plan-fill mt-1" onclick="submitNotify()" style="border-radius:10px;padding:12px 24px;width:100%;max-width:280px;display:inline-block;">
+          <i class="bi bi-bell-fill me-2"></i>Notify Me at Launch
+        </button>
+        <div id="notifySuccess" class="notify-success" style="display:none;">
+          <i class="bi bi-check-circle-fill me-2" style="color:var(--ec-cyan)"></i>
+          You're on the list! We'll notify you when games go live.
+        </div>
+        <button type="button" class="btn-close btn-close-white notify-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="page-layer">
+  <div class="container">
+    <div class="row align-items-center gy-4 mb-4">
+      <div class="col-lg-4">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="#">
+          <img src="img/logo.png" alt="EduCore Study Logo" style="width:36px;height:36px;border-radius:10px;object-fit:cover;">
+          <span style="font-family:'Sora',sans-serif;font-weight:700;color:var(--ec-text);font-size:1.15rem">
+            Edu<span style="color:var(--ec-cyan)">Core</span> Study
+          </span>
+        </a>
+        <p class="mt-2 mb-0" style="font-size:.85rem;color:var(--ec-muted)">
+          The smart study app for Malawian students. MANEB curriculum aligned.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <div class="d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a href="#" class="footer-link">Home</a>
+          <a href="#" class="footer-link">Features</a>
+          <a href="#" class="footer-link">Games Lab</a>
+          <a href="#" class="footer-link">Pricing</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </div>
+    <hr class="ec-divider" />
+    <p class="footer-copy text-center mt-3 mb-0">
+      © 2025 EduCore Study · Experiment Games Lab · MANEB Curriculum Aligned
+    </p>
+  </div>
+</footer>
+
+<div class="watermark">Timothy Chrispine Kangola</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>
